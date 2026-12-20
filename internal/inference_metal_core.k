@@ -1,4 +1,4 @@
-namespace core;
+namespace inference_metal_core;
 
 import std;
 

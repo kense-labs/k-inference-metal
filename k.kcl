@@ -1,6 +1,6 @@
 package {
     name = "inference_metal"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1726 K 苹果计算内核 (科学计算与智能 / 模型推理)"

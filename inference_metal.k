@@ -1,7 +1,7 @@
 namespace inference_metal;
 
 import std;
-import .internal.core;
+import .internal.inference_metal_core;
 
 struct DispatchReport {
     ok:                 bool = false,
@@ -26,7 +26,7 @@ fn dispatch_kernel(x: const f64[:], alpha: f64, beta: f64, tg_size: i64, shared_
     if tg_size < 1 || tg_size > 1024 || shared_bytes < 0 || shared_bytes > 32768 {
         return DispatchReport { ok: false, rc: 2, .. };
     }
-    let groups = core::ceil_div(n, tg_size);
+    let groups = inference_metal_core::ceil_div(n, tg_size);
     var acc = 0.0;
     for g in 0..groups {
         for tid in 0..tg_size {
