@@ -1,0 +1,8 @@
+{
+  "scope": "Metal 风格线程组网格调度校验与纯 K 向量核执行器，校验线程组大小上限（<=1024）与共享内存上限。",
+  "domain": "元素数、线程组宽度与共享内存字节数共 24 组状态，验证派发线程组数精确覆盖全部元素。",
+  "mutant": [
+    "    if tg_size < 1 || tg_size > 1024 || shared_bytes < 0 || shared_bytes > 32768 {",
+    "    if tg_size < 1 || tg_size >= 1024 || shared_bytes < 0 || shared_bytes > 32768 {"
+  ]
+}
