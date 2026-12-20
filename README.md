@@ -1,6 +1,6 @@
 # k-inference-metal
 
-K1726 · 苹果计算内核 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1726 · 苹果计算内核 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Metal 风格线程组网格调度校验与纯 K 向量核执行器，校验线程组大小上限（<=1024）与共享内存上限。
 
@@ -11,7 +11,7 @@ Metal 风格线程组网格调度校验与纯 K 向量核执行器，校验线�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import inference_metal;`：
 
 ```sh
-k add kense-labs/k-inference-metal --version "^0.1.0"
+k add kense-labs/k-inference-metal --version "^0.1.1"
 k lock
 k audit
 ```
