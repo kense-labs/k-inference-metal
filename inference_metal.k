@@ -11,14 +11,14 @@ struct DispatchReport {
     checksum:           f64  = 0.0,
 }
 
-fn metal_diagnostic(rc: i64) -> const u8[:] {
+inline fn metal_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid vector length"; }
     return "threadgroup size (1..1024) or threadgroup memory (>32KB) invalid";
 }
 
 // Dispatches y[i] = alpha * x[i] + beta across threadgroups
-fn dispatch_kernel(x: const f64[:], alpha: f64, beta: f64, tg_size: i64, shared_bytes: i64) -> DispatchReport {
+inline fn dispatch_kernel(x: const f64[:], alpha: f64, beta: f64, tg_size: i64, shared_bytes: i64) -> DispatchReport {
     let n = x.len;
     if n < 1 {
         return DispatchReport { ok: false, rc: 1, .. };
@@ -31,7 +31,7 @@ fn dispatch_kernel(x: const f64[:], alpha: f64, beta: f64, tg_size: i64, shared_
     for g in 0..groups {
         for tid in 0..tg_size {
             let idx = g * tg_size + tid;
-            if idx < n { acc += alpha * x[idx] + beta; }
+            if idx >= 0 && idx < n { acc += alpha * x[idx] + beta; }
         }
     }
     return DispatchReport {
